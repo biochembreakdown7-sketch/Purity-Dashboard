@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catholic Purity Dashboard</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#003366">
+<style>
+  body { font-family: Arial, sans-serif; background: #f0f8ff; margin: 0; padding: 0; }
+  header { background: #003366; color: white; text-align: center; padding: 1rem; font-size: 1.5rem; }
+  main { padding: 1rem; }
+  button { display: block; margin: 1rem 0; padding: 1rem; font-size: 1rem; width: 100%; max-width: 400px; }
+  #output { background: #e6f0ff; padding: 1rem; margin-top: 1rem; white-space: pre-wrap; min-height: 120px; }
+  #countdown { font-size: 1.5rem; color: #cc0000; font-weight: bold; margin-top: 1rem; }
+</style>
+</head>
+<body>
+<header>Catholic Purity Dashboard</header>
+<main>
+  <button onclick="showTodaysTasks()">Today's Tasks</button>
+  <button onclick="panicButton()">Panic Button</button>
+  <button onclick="showNightExamen()">Night Examen</button>
+  <button onclick="showWeeklyReview()">Weekly Review</button>
+  <button onclick="showVerse()">Spiritual Warfare Verse</button>
+  <div id="output"></div>
+  <div id="countdown"></div>
+</main>
+
+<script>
+// ---------- Today's Tasks ----------
+function showTodaysTasks() {
+  const tasks = `🌅 Morning:
+- Consecration prayer: "Jesus, I give You my mind and desires."
+- Cold shower: 1–2 minutes
+- Scripture: 10 min Gospel of Mark
+
+☀️ Afternoon:
+- Purity Check: "Lord, keep my eyes pure and my heart loyal."
+
+🌙 Evening:
+- Rosary: 5 decades
+- Night Examen: Reflect on where you fought well and where you fell.`;
+  document.getElementById('output').textContent = tasks;
+  alert("Today's tasks shown! Check the dashboard for details.");
+}
+
+// ---------- Panic Button ----------
+function panicButton() {
+  alert("Jesus, save me! 🙏");
+  let countdownEl = document.getElementById('countdown');
+  let time = 30;
+  countdownEl.textContent = `🕒 30 seconds remaining`;
+  let timer = setInterval(() => {
+    time--;
+    countdownEl.textContent = `🕒 ${time} seconds remaining`;
+    if(time <= 0){
+      clearInterval(timer);
+      countdownEl.textContent = '';
+      alert("Time's up! Keep your mind on God.");
+    }
+  }, 1000);
+  document.getElementById('output').textContent = "Do 20 push-ups or take a walk.\nAlso consider enabling Focus Lockdown to block distracting apps.";
+}
+
+// ---------- Night Examen ----------
+function showNightExamen() {
+  const foughtWell = prompt("Where did you fight well today?");
+  const fell = prompt("Where did you fall today?");
+  const godReached = prompt("Where did God reach for you today?");
+  const entry = `Date: ${new Date().toLocaleDateString()}
+Fight well: ${foughtWell}
+Fell: ${fell}
+God reached: ${godReached}\n`;
+  let journal = localStorage.getItem('NightExamen') || '';
+  journal += entry + '\n';
+  localStorage.setItem('NightExamen', journal);
+  document.getElementById('output').textContent = "📝 Night Examen saved!";
+}
+
+// ---------- Weekly Review ----------
+function showWeeklyReview() {
+  const mass = prompt("Did you attend Mass this week?");
+  const fast = prompt("Did you fast this week?");
+  const confession = prompt("Did you go to Confession?");
+  const entry = `Date: ${new Date().toLocaleDateString()}
+Mass: ${mass}
+Fast: ${fast}
+Confession: ${confession}\n`;
+  let review = localStorage.getItem('WeeklyReview') || '';
+  review += entry + '\n';
+  localStorage.setItem('WeeklyReview', review);
+  document.getElementById('output').textContent = "📝 Weekly Review saved!";
+}
+
+// ---------- Spiritual Warfare Verse ----------
+function showVerse() {
+  const verses = [
+    "Romans 12:21",
+    "1 Corinthians 6:18",
+    "Psalm 51",
+    "Matthew 5:8",
+    "Galatians 5:16-17"
+  ];
+  const verse = verses[Math.floor(Math.random()*verses.length)];
+  document.getElementById('output').textContent = `📖 Today's Scripture: ${verse}`;
+}
+
+// ---------- Daily Reminders ----------
+function dailyReminder(hour, message) {
+  const now = new Date();
+  if(now.getHours() === hour) {
+    alert(message);
+  }
+}
+
+window.onload = () => {
+  dailyReminder(7, "🌅 Morning Tasks Reminder!\nCheck today's tasks.");
+  dailyReminder(12, "☀️ Afternoon Purity Check Reminder!");
+  dailyReminder(21, "🌙 Evening Tasks Reminder!\nRosary & Night Examen.");
+  if([9,15,20].includes(new Date().getHours())){
+    alert("Reminder: Enable Focus Lockdown to stay pure!");
+  }
+}
+
+// ---------- Service Worker Registration ----------
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('service-worker.js')
+  .then(() => console.log('Service Worker Registered'));
+}
+</script>
+</body>
+</html>
